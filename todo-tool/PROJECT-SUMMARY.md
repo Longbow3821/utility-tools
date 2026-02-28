@@ -7,12 +7,14 @@
 ## Deliverables
 
 ### 1. Main Script: `todo.py` (11KB)
+
 - ✅ Executable Python 3 script (standard library only)
 - ✅ Plain text Markdown storage format (`~/.openclaw/workspace/TODO.md`)
 - ✅ Format: `- [ ] #ID Description #tags @assignee`
 - ✅ Supports all required commands: add, list/ls, do, done, block, clean
 
 ### 2. Documentation: `README.md` (5.7KB)
+
 - ✅ Installation instructions (symlink + alias methods)
 - ✅ Complete usage examples
 - ✅ Command reference table
@@ -21,6 +23,7 @@
 - ✅ Tips section (including shell quoting for tags)
 
 ### 3. Test Script: `test-commands.sh` (3.5KB)
+
 - ✅ Automated test suite covering all commands
 - ✅ Color-coded output for easy verification
 - ✅ Backup/restore safety mechanism
@@ -29,6 +32,7 @@
 ## Implementation Details
 
 ### Storage Format
+
 ```markdown
 - [ ] #1 Fix backup script #infra
 - [>] #2 Analyze metrics @nemo #reporting
@@ -37,48 +41,54 @@
 ```
 
 ### Status States
+
 - `[ ]` - Todo (not started)
 - `[>]` - Doing (in progress)
 - `[x]` - Done (completed)
 - `[-]` - Blocked (cannot proceed)
 
 ### Commands Implemented
-| Command | Functionality | Status |
-|---------|--------------|--------|
-| `add <text>` | Create task with auto-tag/assignee detection | ✅ |
-| `list / ls` | List tasks with filtering | ✅ |
-| `ls #tag` | Filter by tag | ✅ |
-| `ls @user` | Filter by assignee | ✅ |
-| `ls --status <state>` | Filter by status | ✅ |
-| `ls --all` | Show all including completed | ✅ |
-| `do <id>` | Mark as in progress | ✅ |
-| `do <id> --assignee <user>` | Mark in progress + assign | ✅ |
-| `done <id>` | Mark as complete | ✅ |
-| `done <id> <note>` | Mark complete with note | ✅ |
-| `block <id>` | Mark as blocked | ✅ |
-| `block <id> <reason>` | Mark blocked with reason | ✅ |
-| `clean` | Archive completed to DONE.md | ✅ |
+
+| Command                     | Functionality                                | Status |
+| --------------------------- | -------------------------------------------- | ------ |
+| `add <text>`                | Create task with auto-tag/assignee detection | ✅     |
+| `list / ls`                 | List tasks with filtering                    | ✅     |
+| `ls #tag`                   | Filter by tag                                | ✅     |
+| `ls @user`                  | Filter by assignee                           | ✅     |
+| `ls --status <state>`       | Filter by status                             | ✅     |
+| `ls --all`                  | Show all including completed                 | ✅     |
+| `do <id>`                   | Mark as in progress                          | ✅     |
+| `do <id> --assignee <user>` | Mark in progress + assign                    | ✅     |
+| `done <id>`                 | Mark as complete                             | ✅     |
+| `done <id> <note>`          | Mark complete with note                      | ✅     |
+| `block <id>`                | Mark as blocked                              | ✅     |
+| `block <id> <reason>`       | Mark blocked with reason                     | ✅     |
+| `clean`                     | Archive completed to DONE.md                 | ✅     |
 
 ## Key Features
 
 ### 1. Plain Text Storage
+
 - Human-readable Markdown format
 - Grep-friendly and version control friendly
 - Manual editing supported
 - No corruption risk (not binary)
 
 ### 2. Auto-Detection
+
 - Tags: Automatically extracts `#tag` from descriptions
 - Assignees: Automatically extracts `@user` from descriptions
 - No need for separate flags
 
 ### 3. Filtering
+
 - By tag: `todo ls '#urgent'` (note: shell requires quotes)
 - By assignee: `todo ls @nemo`
 - By status: `todo ls --status doing`
 - Show all: `todo ls --all`
 
 ### 4. Archive System
+
 - Completed tasks moved to `DONE.md`
 - Keeps main TODO.md clean
 - Timestamped archive sections
@@ -87,6 +97,7 @@
 ## Testing Results
 
 All tests passed successfully:
+
 - ✅ Task creation with tags and assignees
 - ✅ Status transitions (todo → doing → done/blocked)
 - ✅ Filtering by tag, assignee, and status
@@ -97,16 +108,20 @@ All tests passed successfully:
 ## Known Considerations
 
 ### Shell Quoting
+
 Tags must be quoted in shell commands because `#` starts comments:
+
 ```bash
 todo ls '#infra'   # Correct
 todo ls #infra     # Wrong - treated as comment
 ```
 
 ### ID Reuse After Archiving
+
 Task IDs may be reused after archiving completed tasks. This is by design to keep IDs small and manageable.
 
 ### No Dependencies
+
 Uses only Python 3 standard library (argparse, re, pathlib, datetime, os).
 
 ## Installation Example
@@ -178,7 +193,7 @@ $ todo clean
 ✅ **All commands** - add, list, do, done, block, clean  
 ✅ **Documentation** - Complete README with examples  
 ✅ **Tests** - Working test suite  
-✅ **Executable** - Properly set permissions  
+✅ **Executable** - Properly set permissions
 
 ## Ready for Use
 

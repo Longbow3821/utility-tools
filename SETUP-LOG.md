@@ -12,7 +12,7 @@
 6.  **Initial Commit:** Made initial commit "Initial commit: todo-tool v1.0"
 7.  **Remote Addition:** Added remote origin `git@github.com:Longbow3821/utility-tools.git`
 
-**Repository Statistics (excluding .git and __pycache__):**
+**Repository Statistics (excluding .git and **pycache**):**
 
-*   **Number of files:** 11
-*   **Total size:** 48335 bytes
+- **Number of files:** 11
+- **Total size:** 48335 bytes
